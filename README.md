@@ -1,121 +1,63 @@
 # GrowthSphere: Unified Business Analytics Platform
 
-GrowthSphere is an end-to-end data, analytics and machine-learning platform that brings together customer, product, sales, marketing, digital-behaviour and operational data.
+GrowthSphere is an end-to-end data, analytics and machine-learning platform that unifies customer, product, sales, marketing, digital-behaviour and operational data.
 
-The platform is designed to help an organisation understand business performance, customer behaviour, product demand, marketing effectiveness, retention, revenue growth and operational risks.
+The project is designed as a realistic and reproducible platform rather than a collection of disconnected notebooks.
 
-Rather than being a collection of separate notebooks, GrowthSphere will be developed as a complete and reproducible analytics platform with data pipelines, analytical models, dashboards, APIs, cloud infrastructure and production-style deployment.
-
-## Current project status
+## Current status
 
 | Stage | Description | Status |
 |---|---|---|
-| Stage 0 | Business case and project architecture | In progress |
-| Stage 1 | Repository and development environment | Not started |
-| Stage 2 | Synthetic business data generator | Not started |
+| Stage 0 | Business case and architecture | Complete |
+| Stage 1 | Development foundation | Complete |
+| Stage 2 | Synthetic business data generator | Complete |
+| Stage 3 | Batch ingestion framework | Next |
 
-## Main business areas
+## Stage 2 datasets
 
-GrowthSphere will cover:
+The synthetic-data pipeline generates:
 
-- Customer and account analytics
-- Sales and revenue analysis
-- Product and service performance
-- Marketing campaign analysis
-- Digital customer journeys
-- Customer segmentation
-- Churn and retention
-- Customer lifetime value
-- Product recommendations
-- Basket and product-affinity analysis
-- A/B testing and experimentation
-- Revenue and demand forecasting
-- Business anomaly detection
-- Executive and operational reporting
+- Customers
+- Products and services
+- Marketing campaigns
+- Orders
+- Order items
+- Payments
+- Returns
+- Website sessions
+- Digital events
+- Subscriptions
+- Customer-support cases
+- Loyalty activities
 
-## Planned engineering capabilities
+The data contains realistic business patterns while remaining entirely fictional.
 
-The completed project will demonstrate:
+## Implemented technology
 
-- Python and SQL development
-- Batch data pipelines
-- Streaming data pipelines
-- Data-quality validation
-- Data warehouse modelling
-- Lakehouse architecture
-- Machine-learning development
-- Model explainability
-- Model monitoring
-- REST API development
-- Interactive web applications
-- Business intelligence dashboards
-- Containerisation
-- Kubernetes deployment
-- Cloud infrastructure
-- Infrastructure as code
-- Automated testing
-- CI/CD
-- Monitoring and observability
+The repository currently implements:
 
-## Planned technology stack
+- Python 3.12
+- Pydantic configuration
+- YAML configuration
+- NumPy random generation
+- Faker synthetic identities
+- Pandas data processing
+- CSV output
+- Parquet output through PyArrow
+- Automated relational validation
+- SHA-256 file metadata
+- pytest
+- Ruff
+- mypy
+- pre-commit
+- Git and GitHub
 
-The planned stack includes:
+Technologies in later architecture stages are not yet described as implemented.
 
-- Python
-- SQL
-- PostgreSQL
-- DuckDB
-- Pandas
-- Polars
-- PySpark
-- Delta Lake
-- Databricks
-- dbt
-- Apache Airflow
-- Apache Kafka
-- Scikit-learn
-- XGBoost
-- LightGBM
-- SHAP
-- MLflow
-- Feast
-- Redis
-- FastAPI
-- Streamlit
-- Power BI
-- Docker
-- Kubernetes
-- Helm
-- Terraform
-- AWS
-- GitHub Actions
-- Argo CD
-- Prometheus
-- Grafana
+## Generate the datasets
 
-Technologies will be introduced gradually. A technology will only be described as implemented after it has been used, tested and documented in the project.
+Activate the virtual environment:
 
-## Project development approach
-
-GrowthSphere will be built one stage at a time.
-
-Every stage will include:
-
-1. A clear objective
-2. File and folder creation
-3. Complete scripts
-4. Execution commands
-5. Testing and verification
-6. Documentation updates
-7. A Git commit
-8. A GitHub push
-
-## Data policy
-
-GrowthSphere will use synthetic data only.
-
-No real customer, payment or personally identifiable information will be stored in this repository.
-
-## Author
-
-Ameer Hamza
+```powershell
+Set-Location "C:\MyDrive\growthsphere-analytics-platform"
+.\.venv\Scripts\Activate.ps1

@@ -1,0 +1,23 @@
+seed: 42
+locale: en_GB
+country_code: GB
+currency: GBP
+start_date: 2024-01-01
+end_date: 2026-06-30
+
+counts:
+  customers: 3000
+  products: 200
+  campaigns: 24
+  orders: 12000
+  website_sessions: 18000
+  subscriptions: 700
+  support_cases: 1500
+  loyalty_activities: 5000
+
+output:
+  root: data/synthetic
+  write_csv: true
+  write_parquet: true
+  parquet_compression: snappy
+  clean_existing: true

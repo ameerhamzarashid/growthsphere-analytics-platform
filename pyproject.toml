@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "growthsphere-analytics-platform"
-version = "0.1.0"
+version = "0.2.0"
 description = "Unified business analytics, data engineering and machine-learning platform."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -12,22 +12,30 @@ authors = [
     { name = "Ameer Hamza" }
 ]
 dependencies = [
-    "pydantic>=2.7",
-    "pydantic-settings>=2.2",
-    "python-dotenv>=1.0"
+    "Faker>=30,<41",
+    "numpy>=2.0,<3",
+    "pandas>=2.2,<4",
+    "pyarrow>=17,<25",
+    "pydantic>=2.7,<3",
+    "pydantic-settings>=2.2,<3",
+    "python-dotenv>=1.0,<2",
+    "PyYAML>=6,<7"
 ]
 
 [project.optional-dependencies]
 dev = [
-    "mypy>=1.10",
-    "pre-commit>=3.7",
-    "pytest>=8.0",
-    "pytest-cov>=5.0",
-    "ruff>=0.8"
+    "mypy>=1.10,<2",
+    "pandas-stubs>=2.2",
+    "pre-commit>=3.7,<5",
+    "pytest>=8,<9",
+    "pytest-cov>=5,<8",
+    "ruff>=0.8,<1",
+    "types-PyYAML>=6"
 ]
 
 [project.scripts]
 growthsphere-health = "growthsphere.healthcheck:main"
+growthsphere-generate = "growthsphere.data_generation.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
