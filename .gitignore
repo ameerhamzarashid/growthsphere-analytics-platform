@@ -1,0 +1,113 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and code-quality cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
+
+# Generated datasets
+data/**/*.csv
+data/**/*.json
+data/**/*.jsonl
+data/**/*.parquet
+data/**/*.avro
+data/**/*.feather
+data/**/*.xlsx
+data/**/*.db
+data/**/*.duckdb
+
+# Generated machine-learning models
+models/artifacts/*
+!models/artifacts/.gitkeep
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.h5
+*.pt
+*.pth
+
+# MLflow and experiment outputs
+mlruns/
+mlartifacts/
+wandb/
+
+# DVC
+.dvc/cache/
+
+# dbt
+sql/dbt/target/
+sql/dbt/logs/
+sql/dbt/dbt_packages/
+
+# Airflow
+airflow.db
+airflow.cfg
+standalone_admin_password.txt
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+.terraform.lock.hcl
+
+# Kubernetes secrets
+*secret*.yaml
+*secret*.yml
+!*.example.yaml
+!*.example.yml
+
+# Docker overrides
+docker-compose.override.yml
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+
+# Power BI temporary files
+*.pbit.tmp
+~$*.pbix
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
