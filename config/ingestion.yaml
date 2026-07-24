@@ -1,0 +1,32 @@
+source:
+  root: data/synthetic
+  format: parquet
+  tables:
+    - customers
+    - products
+    - campaigns
+    - orders
+    - order_items
+    - payments
+    - returns
+    - website_sessions
+    - digital_events
+    - subscriptions
+    - support_cases
+    - loyalty_activities
+
+landing:
+  root: data/raw/batch
+  manifest_directory: _manifests
+
+archive:
+  enabled: false
+  root: data/interim/archive
+
+audit:
+  database_path: data/interim/ingestion_audit.duckdb
+  table_name: ingestion_audit
+  skip_previously_successful: true
+
+execution:
+  fail_fast: false
