@@ -12,66 +12,65 @@ The project is developed as a staged, reproducible platform rather than a collec
 | Stage 1 | Development foundation | Complete |
 | Stage 2 | Synthetic business data generator | Complete |
 | Stage 3 | Batch ingestion framework | Complete |
-| Stage 4 | Kafka streaming ingestion | Next |
+| Stage 4 | Kafka streaming ingestion | Complete |
+| Stage 5 | Data validation and contracts | Next |
 
-## Stage 2 datasets
+## Implemented platform capabilities
 
-The synthetic-data generator creates:
+GrowthSphere currently provides:
 
-- Customers
-- Products and services
-- Marketing campaigns
-- Orders
-- Order items
-- Payments
-- Returns
-- Website sessions
-- Digital events
-- Subscriptions
-- Customer-support cases
-- Loyalty activities
-
-## Stage 3 capabilities
-
-The batch-ingestion framework provides:
-
-- CSV and Parquet source ingestion
-- Configurable table discovery
-- Required-column validation
-- Primary-key validation
-- SHA-256 duplicate detection
-- Incremental reruns
-- Atomic file landing
-- Partitioned raw storage
-- Per-run JSON manifests
+- Deterministic synthetic business data
+- CSV and Parquet output
+- Relational and financial source validation
+- Idempotent batch ingestion
+- Partitioned raw landing storage
 - DuckDB ingestion auditing
-- Structured success, skip and failure results
+- Apache Kafka event streaming
+- Versioned event envelopes
+- Customer, order and website event producers
+- Topic-aware payload validation
+- Manual consumer offset commits
+- JSONL streaming sinks
+- Dead-letter handling
+- Local offset checkpoint snapshots
+- Automated tests and code-quality checks
+
+## Stage 4 topics
+
+| Event stream | Kafka topic |
+|---|---|
+| Customer snapshots | `growthsphere.customer-events.v1` |
+| Orders | `growthsphere.order-events.v1` |
+| Website interactions | `growthsphere.website-events.v1` |
+| Invalid events | `growthsphere.dead-letter.v1` |
 
 ## Implemented technology
 
-The repository currently implements:
-
 - Python 3.12
-- Pydantic and YAML configuration
-- NumPy and Faker data generation
-- Pandas data processing
-- CSV and Parquet
+- Pydantic
+- YAML
+- NumPy
+- Faker
+- Pandas
 - PyArrow
+- CSV and Parquet
 - DuckDB
-- SHA-256 metadata
+- Apache Kafka
+- Confluent Kafka Python client
+- Docker Compose
+- JSON and JSONL
+- SHA-256 checksums
 - pytest
 - Ruff
 - mypy
 - pre-commit
 - Git and GitHub
 
-Technologies from later stages are not described as implemented until their own stages are completed and tested.
+Technologies from later stages are not described as implemented until their stages have been completed and tested.
 
-## Generate the Stage 2 sources
+## Run the complete Stage 4 workflow
 
 ```powershell
 Set-Location "C:\MyDrive\growthsphere-analytics-platform"
 .\.venv\Scripts\Activate.ps1
-
-python -m growthsphere.data_generation `
-    --config config/data_generation.yaml
+.\scripts\run_kafka_streaming.ps1

@@ -1,0 +1,30 @@
+kafka:
+  bootstrap_servers:
+    - localhost:9092
+  client_id: growthsphere-stage4
+  request_timeout_seconds: 15
+  topics:
+    customers: growthsphere.customer-events.v1
+    orders: growthsphere.order-events.v1
+    website: growthsphere.website-events.v1
+    dead_letter: growthsphere.dead-letter.v1
+    partitions: 3
+    replication_factor: 1
+
+source:
+  root: data/synthetic/parquet
+
+producer:
+  acks: all
+  compression_type: snappy
+  enable_idempotence: true
+  linger_ms: 10
+  batch_num_messages: 10000
+
+consumer:
+  group_id: growthsphere-stage4-consumer
+  auto_offset_reset: earliest
+  poll_timeout_seconds: 1.0
+  max_idle_polls: 10
+  output_root: data/streaming/consumed
+  checkpoint_path: data/interim/streaming_checkpoint.json

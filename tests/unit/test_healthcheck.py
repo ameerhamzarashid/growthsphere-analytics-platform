@@ -9,7 +9,7 @@ def test_build_project_status_returns_healthy_status() -> None:
     status = build_project_status()
 
     assert status["project"] == "GrowthSphere"
-    assert status["version"] == "0.3.0"
+    assert status["version"] == "0.4.0"
     assert status["environment"] == "development"
     assert status["status"] == "healthy"
     assert status["python_package"] == "growthsphere"
