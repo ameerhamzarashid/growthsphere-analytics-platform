@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "growthsphere-analytics-platform"
-version = "0.4.0"
+version = "0.5.0"
 description = "Unified business analytics, data engineering and machine-learning platform."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -40,6 +40,7 @@ growthsphere-health = "growthsphere.healthcheck:main"
 growthsphere-generate = "growthsphere.data_generation.cli:main"
 growthsphere-ingest = "growthsphere.data_ingestion.cli:main"
 growthsphere-stream = "growthsphere.streaming.cli:main"
+growthsphere-quality = "growthsphere.data_quality.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

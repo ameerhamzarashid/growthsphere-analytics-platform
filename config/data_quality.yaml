@@ -1,0 +1,23 @@
+source:
+  root: data/raw/batch
+  format: parquet
+  tables:
+    - customers
+    - products
+    - campaigns
+    - orders
+    - order_items
+    - payments
+    - returns
+    - website_sessions
+    - digital_events
+    - subscriptions
+    - support_cases
+    - loyalty_activities
+
+report:
+  root: data/interim/data_quality_reports
+  fail_on_warning: false
+
+rules:
+  financial_tolerance: 0.01
